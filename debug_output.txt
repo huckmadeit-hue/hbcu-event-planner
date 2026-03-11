@@ -1,0 +1,732 @@
+data: {"type": "start", "timestamp": "2026-03-11T09:34:12.682652"}
+
+data: {"type": "token", "content": "{\n  \"summary\": \"Get "}
+
+data: {"type": "token", "content": "ready for an unforge"}
+
+data: {"type": "token", "content": "ttable week in Chica"}
+
+data: {"type": "token", "content": "go celebrating HBCU "}
+
+data: {"type": "token", "content": "excellence, culture,"}
+
+data: {"type": "token", "content": " and community! HBCU"}
+
+data: {"type": "token", "content": " Week 2026 is a land"}
+
+data: {"type": "token", "content": "mark event bringing "}
+
+data: {"type": "token", "content": "together athletes, a"}
+
+data: {"type": "token", "content": "lumni, students, and"}
+
+data: {"type": "token", "content": " fans for a historic"}
+
+data: {"type": "token", "content": " series of events cu"}
+
+data: {"type": "token", "content": "lminating in the HBC"}
+
+data: {"type": "token", "content": "U Baseball Classic a"}
+
+data: {"type": "token", "content": "t the iconic Wrigley"}
+
+data: {"type": "token", "content": " Field. From the Fin"}
+
+data: {"type": "token", "content": "ancial Summit to the"}
+
+data: {"type": "token", "content": " Fan Fest at Gallagh"}
+
+data: {"type": "token", "content": "er Way, every day is"}
+
+data: {"type": "token", "content": " packed with purpose"}
+
+data: {"type": "token", "content": " and energy. Chicago"}
+
+data: {"type": "token", "content": " itself is a gift \u2014 "}
+
+data: {"type": "token", "content": "world-class food, vi"}
+
+data: {"type": "token", "content": "brant neighborhoods,"}
+
+data: {"type": "token", "content": " soulful history, an"}
+
+data: {"type": "token", "content": "d lakefront beauty. "}
+
+data: {"type": "token", "content": "Whether you're recon"}
+
+data: {"type": "token", "content": "necting with alumni,"}
+
+data: {"type": "token", "content": " cheering on athlete"}
+
+data: {"type": "token", "content": "s, or simply soaking"}
+
+data: {"type": "token", "content": " in the magic of Bla"}
+
+data: {"type": "token", "content": "ck excellence on a n"}
+
+data: {"type": "token", "content": "ational stage, this "}
+
+data: {"type": "token", "content": "trip delivers memori"}
+
+data: {"type": "token", "content": "es that will last a "}
+
+data: {"type": "token", "content": "lifetime. The South "}
+
+data: {"type": "token", "content": "Side's culinary scen"}
+
+data: {"type": "token", "content": "e, the energy of Wri"}
+
+data: {"type": "token", "content": "gleyville on game da"}
+
+data: {"type": "token", "content": "y, and the pride of "}
+
+data: {"type": "token", "content": "watching HBCUs shine"}
+
+data: {"type": "token", "content": " at one of baseball'"}
+
+data: {"type": "token", "content": "s most legendary ven"}
+
+data: {"type": "token", "content": "ues make this a must"}
+
+data: {"type": "token", "content": "-attend experience. "}
+
+data: {"type": "token", "content": "Come hungry, come pr"}
+
+data: {"type": "token", "content": "oud, and come ready "}
+
+data: {"type": "token", "content": "to celebrate.\",\n  \"w"}
+
+data: {"type": "token", "content": "inner\": {\n    \"hotel"}
+
+data: {"type": "token", "content": "_recommendation\": \"L"}
+
+data: {"type": "token", "content": "akeview / Wrigleyvil"}
+
+data: {"type": "token", "content": "le neighborhood \u2014 cl"}
+
+data: {"type": "token", "content": "ose to Wrigley Field"}
+
+data: {"type": "token", "content": " and easy Red Line a"}
+
+data: {"type": "token", "content": "ccess to all events\""}
+
+data: {"type": "token", "content": ",\n    \"hotel_estimat"}
+
+data: {"type": "token", "content": "e\": \"$150-$250/night"}
+
+data: {"type": "token", "content": "\",\n    \"ticket_estim"}
+
+data: {"type": "token", "content": "ate\": \"$50-$150\"\n  }"}
+
+data: {"type": "token", "content": ",\n  \"day_plan\": [\n  "}
+
+data: {"type": "token", "content": "  {\n      \"day\": \"Tu"}
+
+data: {"type": "token", "content": "esday, April 28\",\n  "}
+
+data: {"type": "token", "content": "    \"items\": [\n     "}
+
+data: {"type": "token", "content": "   {\"time\": \"9:00 AM"}
+
+data: {"type": "token", "content": "\", \"activity\": \"Arri"}
+
+data: {"type": "token", "content": "ve in Chicago \u2014 chec"}
+
+data: {"type": "token", "content": "k into your hotel in"}
+
+data: {"type": "token", "content": " Lakeview/Wrigleyvil"}
+
+data: {"type": "token", "content": "le. Drop bags, fresh"}
+
+data: {"type": "token", "content": "en up, and get orien"}
+
+data: {"type": "token", "content": "ted.\"},\n        {\"ti"}
+
+data: {"type": "token", "content": "me\": \"10:30 AM\", \"ac"}
+
+data: {"type": "token", "content": "tivity\": \"Head to a "}
+
+data: {"type": "token", "content": "local coffee shop or"}
+
+data: {"type": "token", "content": " grab breakfast at A"}
+
+data: {"type": "token", "content": "nn Sather (Lakeview)"}
+
+data: {"type": "token", "content": " \u2014 famous for their "}
+
+data: {"type": "token", "content": "cinnamon rolls and h"}
+
+data: {"type": "token", "content": "earty Swedish-Americ"}
+
+data: {"type": "token", "content": "an breakfast. A perf"}
+
+data: {"type": "token", "content": "ect first Chicago me"}
+
+data: {"type": "token", "content": "al.\"},\n        {\"tim"}
+
+data: {"type": "token", "content": "e\": \"12:00 PM\", \"act"}
+
+data: {"type": "token", "content": "ivity\": \"Pick up a V"}
+
+data: {"type": "token", "content": "entra card at any CT"}
+
+data: {"type": "token", "content": "A station for unlimi"}
+
+data: {"type": "token", "content": "ted rides all week. "}
+
+data: {"type": "token", "content": "Load it up \u2014 you'll "}
+
+data: {"type": "token", "content": "use it daily.\"},\n   "}
+
+data: {"type": "token", "content": "     {\"time\": \"1:00 "}
+
+data: {"type": "token", "content": "PM\", \"activity\": \"HB"}
+
+data: {"type": "token", "content": "CU Financial Summit "}
+
+data: {"type": "token", "content": "(FREE) \u2014 Location TB"}
+
+data: {"type": "token", "content": "D, Chicago area. Att"}
+
+data: {"type": "token", "content": "end this powerful su"}
+
+data: {"type": "token", "content": "mmit connecting HBCU"}
+
+data: {"type": "token", "content": " alumni and students"}
+
+data: {"type": "token", "content": " with financial reso"}
+
+data: {"type": "token", "content": "urces, career opport"}
+
+data: {"type": "token", "content": "unities, and communi"}
+
+data: {"type": "token", "content": "ty leaders. Bring bu"}
+
+data: {"type": "token", "content": "siness cards and a n"}
+
+data: {"type": "token", "content": "otebook.\"},\n        "}
+
+data: {"type": "token", "content": "{\"time\": \"4:30 PM\", "}
+
+data: {"type": "token", "content": "\"activity\": \"Wrap up"}
+
+data: {"type": "token", "content": " at the Financial Su"}
+
+data: {"type": "token", "content": "mmit. Network and ex"}
+
+data: {"type": "token", "content": "change contacts befo"}
+
+data: {"type": "token", "content": "re heading out.\"},\n "}
+
+data: {"type": "token", "content": "       {\"time\": \"6:0"}
+
+data: {"type": "token", "content": "0 PM\", \"activity\": \""}
+
+data: {"type": "token", "content": "Dinner at Lexington "}
+
+data: {"type": "token", "content": "Betty Smokehouse (Ne"}
+
+data: {"type": "token", "content": "ar West Side) \u2014 awar"}
+
+data: {"type": "token", "content": "d-winning BBQ with d"}
+
+data: {"type": "token", "content": "eep Chicago roots. T"}
+
+data: {"type": "token", "content": "ry the ribs and mac "}
+
+data: {"type": "token", "content": "& cheese.\"},\n       "}
+
+data: {"type": "token", "content": " {\"time\": \"8:00 PM\","}
+
+data: {"type": "token", "content": " \"activity\": \"Evenin"}
+
+data: {"type": "token", "content": "g stroll along the C"}
+
+data: {"type": "token", "content": "hicago Riverwalk or "}
+
+data: {"type": "token", "content": "explore Millennium P"}
+
+data: {"type": "token", "content": "ark. Take in the Bea"}
+
+data: {"type": "token", "content": "n (Cloud Gate) at ni"}
+
+data: {"type": "token", "content": "ght \u2014 it's magical w"}
+
+data: {"type": "token", "content": "ith city lights.\"},\n"}
+
+data: {"type": "token", "content": "        {\"time\": \"9:"}
+
+data: {"type": "token", "content": "30 PM\", \"activity\": "}
+
+data: {"type": "token", "content": "\"Head back to the ho"}
+
+data: {"type": "token", "content": "tel via Red Line. Re"}
+
+data: {"type": "token", "content": "st up \u2014 big week ahe"}
+
+data: {"type": "token", "content": "ad!\"}\n      ]\n    },"}
+
+data: {"type": "token", "content": "\n    {\n      \"day\": "}
+
+data: {"type": "token", "content": "\"Wednesday, April 29"}
+
+data: {"type": "token", "content": "\",\n      \"items\": [\n"}
+
+data: {"type": "token", "content": "        {\"time\": \"8:"}
+
+data: {"type": "token", "content": "30 AM\", \"activity\": "}
+
+data: {"type": "token", "content": "\"Morning coffee and "}
+
+data: {"type": "token", "content": "light breakfast at y"}
+
+data: {"type": "token", "content": "our hotel or a nearb"}
+
+data: {"type": "token", "content": "y caf\u00e9. Today is abo"}
+
+data: {"type": "token", "content": "ut youth energy and "}
+
+data: {"type": "token", "content": "inspiration.\"},\n    "}
+
+data: {"type": "token", "content": "    {\"time\": \"10:00 "}
+
+data: {"type": "token", "content": "AM\", \"activity\": \"Yo"}
+
+data: {"type": "token", "content": "uth Baseball Showcas"}
+
+data: {"type": "token", "content": "e (FREE) \u2014 Location "}
+
+data: {"type": "token", "content": "TBD, Chicago area. W"}
+
+data: {"type": "token", "content": "atch the next genera"}
+
+data: {"type": "token", "content": "tion of HBCU talent "}
+
+data: {"type": "token", "content": "shine. This is a hea"}
+
+data: {"type": "token", "content": "rtwarming and exciti"}
+
+data: {"type": "token", "content": "ng event showing the"}
+
+data: {"type": "token", "content": " pipeline of young a"}
+
+data: {"type": "token", "content": "thletes inspired by "}
+
+data: {"type": "token", "content": "HBCU programs.\"},\n  "}
+
+data: {"type": "token", "content": "      {\"time\": \"12:3"}
+
+data: {"type": "token", "content": "0 PM\", \"activity\": \""}
+
+data: {"type": "token", "content": "Lunch break \u2014 grab f"}
+
+data: {"type": "token", "content": "ood from Soul & Smok"}
+
+data: {"type": "token", "content": "e (multiple location"}
+
+data: {"type": "token", "content": "s). Their smoked bri"}
+
+data: {"type": "token", "content": "sket sandwich is leg"}
+
+data: {"type": "token", "content": "endary. Eat light an"}
+
+data: {"type": "token", "content": "d keep your energy u"}
+
+data: {"type": "token", "content": "p.\"},\n        {\"time"}
+
+data: {"type": "token", "content": "\": \"2:00 PM\", \"activ"}
+
+data: {"type": "token", "content": "ity\": \"Explore the S"}
+
+data: {"type": "token", "content": "outh Side \u2014 visit th"}
+
+data: {"type": "token", "content": "e DuSable Black Hist"}
+
+data: {"type": "token", "content": "ory Museum and Educa"}
+
+data: {"type": "token", "content": "tion Center, one of "}
+
+data: {"type": "token", "content": "the premier African "}
+
+data: {"type": "token", "content": "American history mus"}
+
+data: {"type": "token", "content": "eums in the country."}
+
+data: {"type": "token", "content": " Deeply relevant con"}
+
+data: {"type": "token", "content": "text for HBCU Week.\""}
+
+data: {"type": "token", "content": "},\n        {\"time\": "}
+
+data: {"type": "token", "content": "\"4:30 PM\", \"activity"}
+
+data: {"type": "token", "content": "\": \"Head to Hyde Par"}
+
+data: {"type": "token", "content": "k neighborhood. Walk"}
+
+data: {"type": "token", "content": " around the Universi"}
+
+data: {"type": "token", "content": "ty of Chicago campus"}
+
+data: {"type": "token", "content": " and the historic Br"}
+
+data: {"type": "token", "content": "onzeville district n"}
+
+data: {"type": "token", "content": "earby.\"},\n        {\""}
+
+data: {"type": "token", "content": "time\": \"6:30 PM\", \"a"}
+
+data: {"type": "token", "content": "ctivity\": \"Dinner at"}
+
+data: {"type": "token", "content": " Virtue Restaurant ("}
+
+data: {"type": "token", "content": "Hyde Park) \u2014 Chef Er"}
+
+data: {"type": "token", "content": "ick Williams' celebr"}
+
+data: {"type": "token", "content": "ated Southern cuisin"}
+
+data: {"type": "token", "content": "e. Reservations stro"}
+
+data: {"type": "token", "content": "ngly recommended. Th"}
+
+data: {"type": "token", "content": "is is a top-tier din"}
+
+data: {"type": "token", "content": "ing experience honor"}
+
+data: {"type": "token", "content": "ing African American"}
+
+data: {"type": "token", "content": " culinary heritage.\""}
+
+data: {"type": "token", "content": "},\n        {\"time\": "}
+
+data: {"type": "token", "content": "\"8:30 PM\", \"activity"}
+
+data: {"type": "token", "content": "\": \"Post-dinner walk"}
+
+data: {"type": "token", "content": " through Hyde Park. "}
+
+data: {"type": "token", "content": "Check out the Obama "}
+
+data: {"type": "token", "content": "Presidential Center "}
+
+data: {"type": "token", "content": "construction site ne"}
+
+data: {"type": "token", "content": "arby if accessible.\""}
+
+data: {"type": "token", "content": "},\n        {\"time\": "}
+
+data: {"type": "token", "content": "\"10:00 PM\", \"activit"}
+
+data: {"type": "token", "content": "y\": \"Red Line back t"}
+
+data: {"type": "token", "content": "o hotel. Hydrate and"}
+
+data: {"type": "token", "content": " rest.\"}\n      ]\n   "}
+
+data: {"type": "token", "content": " },\n    {\n      \"day"}
+
+data: {"type": "token", "content": "\": \"Thursday, April "}
+
+data: {"type": "token", "content": "30\",\n      \"items\": "}
+
+data: {"type": "token", "content": "[\n        {\"time\": \""}
+
+data: {"type": "token", "content": "9:00 AM\", \"activity\""}
+
+data: {"type": "token", "content": ": \"Sleep in or take "}
+
+data: {"type": "token", "content": "a slow morning \u2014 thi"}
+
+data: {"type": "token", "content": "s is your built-in r"}
+
+data: {"type": "token", "content": "est day. Grab a leis"}
+
+data: {"type": "token", "content": "urely breakfast at A"}
+
+data: {"type": "token", "content": "nn Sather if you hav"}
+
+data: {"type": "token", "content": "en't yet.\"},\n       "}
+
+data: {"type": "token", "content": " {\"time\": \"11:00 AM\""}
+
+data: {"type": "token", "content": ", \"activity\": \"HBCU "}
+
+data: {"type": "token", "content": "Softball Alumni Game"}
+
+data: {"type": "token", "content": " (FREE) \u2014 Location T"}
+
+data: {"type": "token", "content": "BD, Chicago area. Ch"}
+
+data: {"type": "token", "content": "eer on alumni athlet"}
+
+data: {"type": "token", "content": "es in a fun, celebra"}
+
+data: {"type": "token", "content": "tory atmosphere. Gre"}
+
+data: {"type": "token", "content": "at energy and commun"}
+
+data: {"type": "token", "content": "ity vibes.\"},\n      "}
+
+data: {"type": "token", "content": "  {\"time\": \"1:30 PM\""}
+
+data: {"type": "token", "content": ", \"activity\": \"Lunch"}
+
+data: {"type": "token", "content": " near the softball v"}
+
+data: {"type": "token", "content": "enue or head to Brow"}
+
+data: {"type": "token", "content": "n Sugar Bakery on th"}
+
+data: {"type": "token", "content": "e South Side for inc"}
+
+data: {"type": "token", "content": "redible cakes, sweet"}
+
+data: {"type": "token", "content": " potato pie, and com"}
+
+data: {"type": "token", "content": "fort food. A Chicago"}
+
+data: {"type": "token", "content": " institution.\"},\n   "}
+
+data: {"type": "token", "content": "     {\"time\": \"3:00 "}
+
+data: {"type": "token", "content": "PM\", \"activity\": \"Af"}
+
+data: {"type": "token", "content": "ternoon at leisure \u2014"}
+
+data: {"type": "token", "content": " explore Wrigleyvill"}
+
+data: {"type": "token", "content": "e on foot. Walk past"}
+
+data: {"type": "token", "content": " Wrigley Field and g"}
+
+data: {"type": "token", "content": "et a feel for the ne"}
+
+data: {"type": "token", "content": "ighborhood before th"}
+
+data: {"type": "token", "content": "e big game day. Chec"}
+
+data: {"type": "token", "content": "k out the murals and"}
+
+data: {"type": "token", "content": " Cubs memorabilia sh"}
+
+data: {"type": "token", "content": "ops.\"},\n        {\"ti"}
+
+data: {"type": "token", "content": "me\": \"5:00 PM\", \"act"}
+
+data: {"type": "token", "content": "ivity\": \"Optional: V"}
+
+data: {"type": "token", "content": "isit the Chicago His"}
+
+data: {"type": "token", "content": "tory Museum (Lincoln"}
+
+data: {"type": "token", "content": " Park) \u2014 great exhib"}
+
+data: {"type": "token", "content": "its on Chicago's Afr"}
+
+data: {"type": "token", "content": "ican American histor"}
+
+data: {"type": "token", "content": "y and cultural impac"}
+
+data: {"type": "token", "content": "t. About $19 admissi"}
+
+data: {"type": "token", "content": "on.\"},\n        {\"tim"}
+
+data: {"type": "token", "content": "e\": \"7:00 PM\", \"acti"}
+
+data: {"type": "token", "content": "vity\": \"Dinner at Li"}
+
+data: {"type": "token", "content": "l Joes (Wrigleyville"}
+
+data: {"type": "token", "content": ") \u2014 a local neighbor"}
+
+data: {"type": "token", "content": "hood spot perfect fo"}
+
+data: {"type": "token", "content": "r pre-game week meal"}
+
+data: {"type": "token", "content": "s. Casual, fun, and "}
+
+data: {"type": "token", "content": "close to the hotel.\""}
+
+data: {"type": "token", "content": "},\n        {\"time\": "}
+
+data: {"type": "token", "content": "\"9:00 PM\", \"activity"}
+
+data: {"type": "token", "content": "\": \"Back to hotel. L"}
+
+data: {"type": "token", "content": "ay out your outfit f"}
+
+data: {"type": "token", "content": "or the VIP Reception"}
+
+data: {"type": "token", "content": " tomorrow \u2014 this is "}
+
+data: {"type": "token", "content": "an evening event so "}
+
+data: {"type": "token", "content": "dress to impress!\"}\n"}
+
+data: {"type": "token", "content": "      ]\n    },\n    {"}
+
+data: {"type": "token", "content": "\n      \"day\": \"Frida"}
+
+data: {"type": "token", "content": "y, May 1\",\n      \"it"}
+
+data: {"type": "token", "content": "ems\": [\n        {\"ti"}
+
+data: {"type": "token", "content": "me\": \"9:00 AM\", \"act"}
+
+data: {"type": "token", "content": "ivity\": \"Morning jog"}
+
+data: {"type": "token", "content": " or walk along the L"}
+
+data: {"type": "token", "content": "ake Michigan lakefro"}
+
+data: {"type": "token", "content": "nt trail near Wrigle"}
+
+data: {"type": "token", "content": "yville. The lakefron"}
+
+data: {"type": "token", "content": "t views are stunning"}
+
+data: {"type": "token", "content": " and energizing.\"},\n"}
+
+data: {"type": "token", "content": "        {\"time\": \"10"}
+
+data: {"type": "token", "content": ":30 AM\", \"activity\":"}
+
+data: {"type": "token", "content": " \"Brunch at Ann Sath"}
+
+data: {"type": "token", "content": "er or a neighborhood"}
+
+data: {"type": "token", "content": " caf\u00e9. Fuel up for a"}
+
+data: {"type": "token", "content": "n exciting day and e"}
+
+data: {"type": "token", "content": "vening.\"},\n        {"}
+
+data: {"type": "token", "content": "\"time\": \"12:00 PM\", "}
+
+data: {"type": "token", "content": "\"activity\": \"Free af"}
+
+data: {"type": "token", "content": "ternoon \u2014 explore Na"}
+
+data: {"type": "token", "content": "vy Pier, take an arc"}
+
+data: {"type": "token", "content": "hitecture boat tour "}
+
+data: {"type": "token", "content": "along the Chicago Ri"}
+
+data: {"type": "token", "content": "ver (highly recommen"}
+
+data: {"type": "token", "content": "ded, ~$50), or visit"}
+
+data: {"type": "token", "content": " the Art Institute o"}
+
+data: {"type": "token", "content": "f Chicago.\"},\n      "}
+
+data: {"type": "token", "content": "  {\"time\": \"3:00 PM\""}
+
+data: {"type": "token", "content": ", \"activity\": \"Retur"}
+
+data: {"type": "token", "content": "n to hotel. Rest, fr"}
+
+data: {"type": "token", "content": "eshen up, and get dr"}
+
+data: {"type": "token", "content": "essed for the VIP Al"}
+
+data: {"type": "token", "content": "umni Reception tonig"}
+
+data: {"type": "token", "content": "ht. This is a ticket"}
+
+data: {"type": "token", "content": "ed event so confirm "}
+
+data: {"type": "token", "content": "your ticket in advan"}
+
+data: {"type": "token", "content": "ce.\"},\n        {\"tim"}
+
+data: {"type": "token", "content": "e\": \"5:30 PM\", \"acti"}
+
+data: {"type": "token", "content": "vity\": \"Head to Wrig"}
+
+data: {"type": "token", "content": "ley Field area early"}
+
+data: {"type": "token", "content": " \u2014 the VIP Alumni Re"}
+
+data: {"type": "token", "content": "ception is in Cubs h"}
+
+data: {"type": "token", "content": "ospitality spaces at"}
+
+data: {"type": "token", "content": " Wrigley Field. Time"}
+
+data: {"type": "token", "content": " TBD but plan to arr"}
+
+data: {"type": "token", "content": "ive on the earlier s"}
+
+data: {"type": "token", "content": "ide.\"},\n        {\"ti"}
+
+data: {"type": "token", "content": "me\": \"6:30 PM\", \"act"}
+
+data: {"type": "token", "content": "ivity\": \"VIP Alumni "}
+
+data: {"type": "token", "content": "Reception (TICKETED)"}
+
+data: {"type": "token", "content": " \u2014 Cubs hospitality "}
+
+data: {"type": "token", "content": "spaces, Wrigley Fiel"}
+
+data: {"type": "token", "content": "d. An exclusive even"}
+
+data: {"type": "token", "content": "ing celebrating HBCU"}
+
+data: {"type": "token", "content": " alumni in a world-c"}
+
+data: {"type": "token", "content": "lass setting. Networ"}
+
+data: {"type": "token", "content": "k, celebrate, and so"}
+
+data: {"type": "token", "content": "ak in the prestige o"}
+
+data: {"type": "token", "content": "f the moment.\"},\n   "}
+
+data: {"type": "token", "content": "     {\"time\": \"9:30 "}
+
+data: {"type": "token", "content": "PM\", \"activity\": \"Po"}
+
+data: {"type": "token", "content": "st-reception dinner "}
+
+data: {"type": "token", "content": "or late-night bites "}
+
+data: {"type": "token", "content": "at Lil Joes in Wrigl"}
+
+data: {"type": "token", "content": "eyville \u2014 it's steps"}
+
+data: {"type": "token", "content": " from Wrigley and pe"}
+
+data: {"type": "token", "content": "rfect for winding do"}
+
+data: {"type": "token", "content": "wn with fellow atten"}
+
+data: {"type": "token", "content": "dees.\"},\n        {\"t"}
+
+data: {"type": "token", "content": "ime\": \"11:00 PM\", \"a"}
+
+data: {"type": "token", "content": "ctivity\": \"Head back"}
+
+data: {"type": "token", "content": " to hotel. Get a goo"}
+
+data: {"type": "token", "content": "d night's sleep \u2014 GA"}
+
+data: {"type": "token", "content": "ME DAY TOMORROW!\"}\n "}
+
+data: {"type": "token", "content": "     ]\n    },\n    {\n"}
+
+data: {"type": "token", "content": "      \"day\": \"Saturd"}
+
+data: {"type": "token", "content": "ay, May 2\",\n      \"i"}
+
+data: {"type": "token", "content": "tems\": [\n        {\"t"}
+
+data: {"type": "token", "content": "ime\": \"8:30 AM\","}
+
+data: {"type": "profile_update", "profile": {"name": "Test", "email": null, "hbcu_affiliation": null, "hbcu_school": null, "origin_city": null, "arrival_date": null, "departure_date": null, "budget_tier": null, "group_type": null, "group_size": null, "interests": [], "accommodation_preference": null, "events_attending": [], "special_requests": null, "profile_complete": true}}
+
+data: {"type": "done", "full_response": "{\n  \"summary\": \"Get ready for an unforgettable week in Chicago celebrating HBCU excellence, culture, and community! HBCU Week 2026 is a landmark event bringing together athletes, alumni, students, and fans for a historic series of events culminating in the HBCU Baseball Classic at the iconic Wrigley Field. From the Financial Summit to the Fan Fest at Gallagher Way, every day is packed with purpose and energy. Chicago itself is a gift \u2014 world-class food, vibrant neighborhoods, soulful history, and lakefront beauty. Whether you're reconnecting with alumni, cheering on athletes, or simply soaking in the magic of Black excellence on a national stage, this trip delivers memories that will last a lifetime. The South Side's culinary scene, the energy of Wrigleyville on game day, and the pride of watching HBCUs shine at one of baseball's most legendary venues make this a must-attend experience. Come hungry, come proud, and come ready to celebrate.\",\n  \"winner\": {\n    \"hotel_recommendation\": \"Lakeview / Wrigleyville neighborhood \u2014 close to Wrigley Field and easy Red Line access to all events\",\n    \"hotel_estimate\": \"$150-$250/night\",\n    \"ticket_estimate\": \"$50-$150\"\n  },\n  \"day_plan\": [\n    {\n      \"day\": \"Tuesday, April 28\",\n      \"items\": [\n        {\"time\": \"9:00 AM\", \"activity\": \"Arrive in Chicago \u2014 check into your hotel in Lakeview/Wrigleyville. Drop bags, freshen up, and get oriented.\"},\n        {\"time\": \"10:30 AM\", \"activity\": \"Head to a local coffee shop or grab breakfast at Ann Sather (Lakeview) \u2014 famous for their cinnamon rolls and hearty Swedish-American breakfast. A perfect first Chicago meal.\"},\n        {\"time\": \"12:00 PM\", \"activity\": \"Pick up a Ventra card at any CTA station for unlimited rides all week. Load it up \u2014 you'll use it daily.\"},\n        {\"time\": \"1:00 PM\", \"activity\": \"HBCU Financial Summit (FREE) \u2014 Location TBD, Chicago area. Attend this powerful summit connecting HBCU alumni and students with financial resources, career opportunities, and community leaders. Bring business cards and a notebook.\"},\n        {\"time\": \"4:30 PM\", \"activity\": \"Wrap up at the Financial Summit. Network and exchange contacts before heading out.\"},\n        {\"time\": \"6:00 PM\", \"activity\": \"Dinner at Lexington Betty Smokehouse (Near West Side) \u2014 award-winning BBQ with deep Chicago roots. Try the ribs and mac & cheese.\"},\n        {\"time\": \"8:00 PM\", \"activity\": \"Evening stroll along the Chicago Riverwalk or explore Millennium Park. Take in the Bean (Cloud Gate) at night \u2014 it's magical with city lights.\"},\n        {\"time\": \"9:30 PM\", \"activity\": \"Head back to the hotel via Red Line. Rest up \u2014 big week ahead!\"}\n      ]\n    },\n    {\n      \"day\": \"Wednesday, April 29\",\n      \"items\": [\n        {\"time\": \"8:30 AM\", \"activity\": \"Morning coffee and light breakfast at your hotel or a nearby caf\u00e9. Today is about youth energy and inspiration.\"},\n        {\"time\": \"10:00 AM\", \"activity\": \"Youth Baseball Showcase (FREE) \u2014 Location TBD, Chicago area. Watch the next generation of HBCU talent shine. This is a heartwarming and exciting event showing the pipeline of young athletes inspired by HBCU programs.\"},\n        {\"time\": \"12:30 PM\", \"activity\": \"Lunch break \u2014 grab food from Soul & Smoke (multiple locations). Their smoked brisket sandwich is legendary. Eat light and keep your energy up.\"},\n        {\"time\": \"2:00 PM\", \"activity\": \"Explore the South Side \u2014 visit the DuSable Black History Museum and Education Center, one of the premier African American history museums in the country. Deeply relevant context for HBCU Week.\"},\n        {\"time\": \"4:30 PM\", \"activity\": \"Head to Hyde Park neighborhood. Walk around the University of Chicago campus and the historic Bronzeville district nearby.\"},\n        {\"time\": \"6:30 PM\", \"activity\": \"Dinner at Virtue Restaurant (Hyde Park) \u2014 Chef Erick Williams' celebrated Southern cuisine. Reservations strongly recommended. This is a top-tier dining experience honoring African American culinary heritage.\"},\n        {\"time\": \"8:30 PM\", \"activity\": \"Post-dinner walk through Hyde Park. Check out the Obama Presidential Center construction site nearby if accessible.\"},\n        {\"time\": \"10:00 PM\", \"activity\": \"Red Line back to hotel. Hydrate and rest.\"}\n      ]\n    },\n    {\n      \"day\": \"Thursday, April 30\",\n      \"items\": [\n        {\"time\": \"9:00 AM\", \"activity\": \"Sleep in or take a slow morning \u2014 this is your built-in rest day. Grab a leisurely breakfast at Ann Sather if you haven't yet.\"},\n        {\"time\": \"11:00 AM\", \"activity\": \"HBCU Softball Alumni Game (FREE) \u2014 Location TBD, Chicago area. Cheer on alumni athletes in a fun, celebratory atmosphere. Great energy and community vibes.\"},\n        {\"time\": \"1:30 PM\", \"activity\": \"Lunch near the softball venue or head to Brown Sugar Bakery on the South Side for incredible cakes, sweet potato pie, and comfort food. A Chicago institution.\"},\n        {\"time\": \"3:00 PM\", \"activity\": \"Afternoon at leisure \u2014 explore Wrigleyville on foot. Walk past Wrigley Field and get a feel for the neighborhood before the big game day. Check out the murals and Cubs memorabilia shops.\"},\n        {\"time\": \"5:00 PM\", \"activity\": \"Optional: Visit the Chicago History Museum (Lincoln Park) \u2014 great exhibits on Chicago's African American history and cultural impact. About $19 admission.\"},\n        {\"time\": \"7:00 PM\", \"activity\": \"Dinner at Lil Joes (Wrigleyville) \u2014 a local neighborhood spot perfect for pre-game week meals. Casual, fun, and close to the hotel.\"},\n        {\"time\": \"9:00 PM\", \"activity\": \"Back to hotel. Lay out your outfit for the VIP Reception tomorrow \u2014 this is an evening event so dress to impress!\"}\n      ]\n    },\n    {\n      \"day\": \"Friday, May 1\",\n      \"items\": [\n        {\"time\": \"9:00 AM\", \"activity\": \"Morning jog or walk along the Lake Michigan lakefront trail near Wrigleyville. The lakefront views are stunning and energizing.\"},\n        {\"time\": \"10:30 AM\", \"activity\": \"Brunch at Ann Sather or a neighborhood caf\u00e9. Fuel up for an exciting day and evening.\"},\n        {\"time\": \"12:00 PM\", \"activity\": \"Free afternoon \u2014 explore Navy Pier, take an architecture boat tour along the Chicago River (highly recommended, ~$50), or visit the Art Institute of Chicago.\"},\n        {\"time\": \"3:00 PM\", \"activity\": \"Return to hotel. Rest, freshen up, and get dressed for the VIP Alumni Reception tonight. This is a ticketed event so confirm your ticket in advance.\"},\n        {\"time\": \"5:30 PM\", \"activity\": \"Head to Wrigley Field area early \u2014 the VIP Alumni Reception is in Cubs hospitality spaces at Wrigley Field. Time TBD but plan to arrive on the earlier side.\"},\n        {\"time\": \"6:30 PM\", \"activity\": \"VIP Alumni Reception (TICKETED) \u2014 Cubs hospitality spaces, Wrigley Field. An exclusive evening celebrating HBCU alumni in a world-class setting. Network, celebrate, and soak in the prestige of the moment.\"},\n        {\"time\": \"9:30 PM\", \"activity\": \"Post-reception dinner or late-night bites at Lil Joes in Wrigleyville \u2014 it's steps from Wrigley and perfect for winding down with fellow attendees.\"},\n        {\"time\": \"11:00 PM\", \"activity\": \"Head back to hotel. Get a good night's sleep \u2014 GAME DAY TOMORROW!\"}\n      ]\n    },\n    {\n      \"day\": \"Saturday, May 2\",\n      \"items\": [\n        {\"time\": \"8:30 AM\","}
+

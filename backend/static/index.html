@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HBCU Week Trip Planner | Black Baseball Media</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #1B3A6B;
+            --accent: #C9A84C;
+            --dark-bg: #0F1E36;
+            --surface: #1A2F4E;
+            --surface2: #223657;
+            --text: #F0F4F8;
+            --text-secondary: #B0BCC9;
+            --success: #4CAF50;
+            --error: #EF4444;
+            --purple: #9B59B6;
+            --orange: #E67E22;
+            --green: #27AE60;
+            --red: #E74C3C;
+            --blue: #3498DB;
+            --radius: 12px;
+            --radius-lg: 16px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text);
+            line-height: 1.6;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* ===== SHARED HEADER ===== */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, rgba(27,58,107,0.85) 100%);
+            border-bottom: 2px solid var(--accent);
+            padding: 0.85rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            flex-shrink: 0;
+            z-index: 50;
+        }
+        .header-left { display: flex; align-items: center; gap: 1.2rem; }
+        .logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--text); }
+        .logo-icon {
+            width: 34px; height: 34px; background: var(--accent); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 800; font-size: 0.85rem; color: var(--primary);
+        }
+        .logo-text h1 { font-size: 0.95rem; font-weight: 800; letter-spacing: 1px; margin: 0; }
+        .logo-text p { font-size: 0.7rem; color: var(--accent); margin: 0; letter-spacing: 0.5px; }
+        .event-badge {
+            background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.4);
+            color: var(--accent); font-size: 0.75rem; font-weight: 600;
+            padding: 0.3rem 0.75rem; border-radius: 20px;
+        }
+        .header-right { display: flex; gap: 0.75rem; align-items: center; }
+        .header-btn {
+            background: transparent; border: 1px solid rgba(255,255,255,0.2);
+            color: var(--text-secondary); padding: 0.4rem 0.9rem; border-radius: 8px;
+            font-size: 0.8rem; cursor: pointer; transition: all 0.2s;
+        }
+        .header-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+        /* ===== PAGE VIEWS ===== */
+        .page { display: none; height: calc(100vh - 58px); }
+        .page.active { display: flex; }
+
+        /* ===== QUESTIONNAIRE VIEW ===== */
+        #quizPage {
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .quiz-progress-bar {
+            background: var(--surface);
+            padding: 0.75rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            flex-shrink: 0;
+        }
+        .quiz-steps {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            flex: 1;
+        }
+        .quiz-step-dot {
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.2);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.7rem; font-weight: 700;
+            color: var(--text-secondary);
+            background: var(--dark-bg);
+            transition: all 0.3s;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 2;
+        }
+        .quiz-step-dot.active {
+            border-color: var(--accent);
+            background: var(--accent);
+            color: var(--primary);
+            box-shadow: 0 0 12px rgba(201,168,76,0.4);
+        }
+        .quiz-step-dot.done {
+            border-color: var(--green);
+            background: var(--green);
+            color: white;
+        }
+        .quiz-step-line {
+            height: 2px;
+            flex: 1;
+            background: rgba(255,255,255,0.1);
+            transition: background 0.3s;
+        }
+        .quiz-step-line.done { background: var(--green); }
+        .quiz-step-count {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            white-space: nowrap;
+        }
+
+        .quiz-body {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 2rem 1rem;
+        }
+
+        .quiz-card {
+            background: var(--surface);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem 2.5rem 2rem;
+            width: 100%;
+            max-width: 640px;
+            animation: fadeUp 0.35s ease;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .quiz-card .step-label {
+            font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px;
+            color: var(--accent); text-transform: uppercase; margin-bottom: 0.5rem;
+        }
+        .quiz-card h2 {
+            font-size: 1.6rem; font-weight: 800; margin-bottom: 0.4rem; line-height: 1.2;
+        }
+        .quiz-card .sub {
+            font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1.8rem;
+        }
+
+        /* Input styles */
+        .quiz-input {
+            width: 100%; padding: 0.85rem 1rem;
+            background: var(--surface2); border: 1.5px solid rgba(255,255,255,0.12);
+            border-radius: var(--radius); color: var(--text);
+            font-family: inherit; font-size: 1rem;
+            transition: border-color 0.2s;
+            outline: none;
+        }
+        .quiz-input:focus { border-color: var(--accent); }
+        .quiz-input::placeholder { color: var(--text-secondary); }
+
+        .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .input-group { display: flex; flex-direction: column; gap: 0.4rem; }
+        .input-group label { font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); }
+
+        /* Chip selectors */
+        .chip-grid {
+            display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 0.5rem;
+        }
+        .chip {
+            padding: 0.5rem 1rem; border-radius: 24px;
+            border: 1.5px solid rgba(255,255,255,0.15);
+            background: var(--surface2); color: var(--text);
+            font-size: 0.85rem; font-weight: 500; cursor: pointer;
+            transition: all 0.2s; user-select: none;
+        }
+        .chip:hover { border-color: var(--accent); color: var(--accent); }
+        .chip.selected {
+            background: var(--accent); border-color: var(--accent);
+            color: var(--primary); font-weight: 700;
+        }
+
+        /* Budget cards */
+        .budget-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem;
+        }
+        .budget-card {
+            padding: 1rem 1.2rem; border-radius: var(--radius);
+            border: 1.5px solid rgba(255,255,255,0.12);
+            background: var(--surface2); cursor: pointer;
+            transition: all 0.2s; text-align: left;
+        }
+        .budget-card:hover { border-color: var(--accent); }
+        .budget-card.selected { border-color: var(--accent); background: rgba(201,168,76,0.12); }
+        .budget-card .tier { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.2rem; }
+        .budget-card .range { font-size: 0.75rem; color: var(--accent); margin-bottom: 0.3rem; }
+        .budget-card .desc { font-size: 0.78rem; color: var(--text-secondary); }
+
+        /* Event checkboxes */
+        .event-check-list { display: flex; flex-direction: column; gap: 0.65rem; }
+        .event-check-item {
+            display: flex; align-items: flex-start; gap: 0.85rem;
+            padding: 0.85rem 1rem;
+            border: 1.5px solid rgba(255,255,255,0.1);
+            border-radius: var(--radius);
+            background: var(--surface2); cursor: pointer;
+            transition: all 0.2s;
+        }
+        .event-check-item:hover { border-color: var(--accent); }
+        .event-check-item.selected { border-color: var(--accent); background: rgba(201,168,76,0.1); }
+        .event-check-box {
+            width: 20px; height: 20px; border-radius: 4px;
+            border: 2px solid rgba(255,255,255,0.25);
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0; margin-top: 1px;
+            transition: all 0.2s;
+            font-size: 0.8rem;
+        }
+        .event-check-item.selected .event-check-box {
+            background: var(--accent); border-color: var(--accent); color: var(--primary);
+        }
+        .event-check-text .name { font-weight: 600; font-size: 0.9rem; }
+        .event-check-text .date { font-size: 0.75rem; color: var(--accent); margin-top: 0.1rem; }
+        .event-check-text .desc { font-size: 0.78rem; color: var(--text-secondary); margin-top: 0.2rem; }
+
+        /* Navigation buttons */
+        .quiz-nav {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-top: 2rem; padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.08);
+        }
+        .btn-back {
+            background: transparent; border: 1.5px solid rgba(255,255,255,0.18);
+            color: var(--text-secondary); padding: 0.75rem 1.5rem;
+            border-radius: var(--radius); font-size: 0.9rem; font-weight: 600;
+            cursor: pointer; transition: all 0.2s;
+        }
+        .btn-back:hover { border-color: var(--text-secondary); color: var(--text); }
+        .btn-next {
+            background: var(--accent); border: none; color: var(--primary);
+            padding: 0.75rem 2rem; border-radius: var(--radius);
+            font-size: 0.9rem; font-weight: 700; cursor: pointer;
+            transition: all 0.2s; display: flex; align-items: center; gap: 0.5rem;
+        }
+        .btn-next:hover { background: #d4b85a; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(201,168,76,0.35); }
+        .btn-next:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+        .btn-generate {
+            background: linear-gradient(135deg, var(--primary) 0%, #2a5298 100%);
+            border: 2px solid var(--accent); color: white;
+            padding: 0.85rem 2.2rem; border-radius: var(--radius);
+            font-size: 0.95rem; font-weight: 700; cursor: pointer;
+            transition: all 0.2s; display: flex; align-items: center; gap: 0.6rem;
+        }
+        .btn-generate:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(27,58,107,0.5); }
+
+        /* ===== LOADING VIEW ===== */
+        #loadingPage {
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+        .loading-content { text-align: center; max-width: 480px; }
+        .loading-spinner {
+            width: 64px; height: 64px; border-radius: 50%;
+            border: 4px solid rgba(201,168,76,0.2);
+            border-top-color: var(--accent);
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1.5rem;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .loading-content h2 { font-size: 1.5rem; font-weight: 800; margin-bottom: 0.5rem; }
+        .loading-content p { color: var(--text-secondary); font-size: 0.9rem; }
+        .loading-dots span {
+            display: inline-block; width: 8px; height: 8px;
+            border-radius: 50%; background: var(--accent); margin: 0 3px;
+            animation: bounce 1.4s infinite ease-in-out;
+        }
+        .loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+        .agent-pills { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; margin-top: 1rem; }
+        .agent-pill {
+            padding: 0.3rem 0.75rem; border-radius: 20px; font-size: 0.75rem;
+            font-weight: 600; opacity: 0.5; transition: opacity 0.4s;
+        }
+        .agent-pill.active { opacity: 1; }
+
+        /* ===== CHAT VIEW ===== */
+        #chatPage {
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .stage-bar {
+            background: var(--surface);
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            padding: 0.6rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.75rem;
+            flex-shrink: 0;
+            overflow-x: auto;
+        }
+        .stage-dot {
+            width: 8px; height: 8px; border-radius: 50%;
+            background: rgba(255,255,255,0.2); flex-shrink: 0;
+        }
+        .stage-dot.active { background: var(--accent); box-shadow: 0 0 6px rgba(201,168,76,0.5); }
+        .stage-dot.completed { background: var(--green); }
+        .stage-label { color: var(--text-secondary); white-space: nowrap; }
+        .stage-label.active { color: var(--accent); font-weight: 600; }
+
+        .chat-container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        /* Chat panel */
+        .chat-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid rgba(255,255,255,0.07);
+            min-width: 0;
+        }
+
+        .messages-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .messages-area::-webkit-scrollbar { width: 6px; }
+        .messages-area::-webkit-scrollbar-track { background: transparent; }
+        .messages-area::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+
+        .message {
+            display: flex;
+            gap: 0.75rem;
+            max-width: 82%;
+            animation: msgIn 0.25s ease;
+        }
+        @keyframes msgIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .message.user { margin-left: auto; flex-direction: row-reverse; }
+        .message.assistant { margin-right: auto; }
+
+        .msg-avatar {
+            width: 32px; height: 32px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 0.75rem; flex-shrink: 0;
+        }
+        .message.user .msg-avatar { background: var(--primary); border: 1px solid var(--accent); }
+        .message.assistant .msg-avatar { background: var(--accent); color: var(--primary); }
+
+        .msg-body { display: flex; flex-direction: column; gap: 0.2rem; }
+        .msg-meta { display: flex; align-items: center; gap: 0.5rem; font-size: 0.7rem; color: var(--text-secondary); }
+        .message.user .msg-meta { justify-content: flex-end; }
+        .agent-badge {
+            padding: 0.15rem 0.5rem; border-radius: 8px;
+            font-size: 0.65rem; font-weight: 700; color: white;
+        }
+        .msg-content {
+            background: var(--surface); padding: 0.85rem 1.1rem;
+            border-radius: var(--radius); font-size: 0.88rem; line-height: 1.65;
+            white-space: pre-wrap; word-wrap: break-word;
+        }
+        .message.user .msg-content {
+            background: var(--primary); border: 1px solid rgba(201,168,76,0.3);
+        }
+        .typing-indicator .msg-content {
+            display: flex; gap: 4px; align-items: center; padding: 0.9rem 1.1rem;
+        }
+        .typing-dot {
+            width: 7px; height: 7px; border-radius: 50%;
+            background: var(--text-secondary);
+            animation: typingDot 1.4s infinite ease-in-out;
+        }
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes typingDot {
+            0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+            40% { transform: scale(1.1); opacity: 1; }
+        }
+
+        /* Quick reply chips */
+        .quick-replies {
+            padding: 0.75rem 1.5rem;
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            flex-shrink: 0;
+        }
+        .quick-chip {
+            background: rgba(201,168,76,0.12);
+            border: 1px solid rgba(201,168,76,0.3);
+            color: var(--accent);
+            padding: 0.35rem 0.9rem; border-radius: 20px;
+            font-size: 0.78rem; cursor: pointer; transition: all 0.2s;
+        }
+        .quick-chip:hover { background: rgba(201,168,76,0.25); }
+
+        /* Input area */
+        .input-area {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-end;
+            flex-shrink: 0;
+        }
+        .input-wrap { flex: 1; position: relative; }
+        #messageInput {
+            width: 100%; padding: 0.75rem 1rem;
+            background: var(--surface); border: 1.5px solid rgba(255,255,255,0.1);
+            border-radius: var(--radius); color: var(--text);
+            font-family: inherit; font-size: 0.9rem; resize: none;
+            min-height: 44px; max-height: 150px; outline: none;
+            transition: border-color 0.2s;
+            line-height: 1.5;
+        }
+        #messageInput:focus { border-color: var(--accent); }
+        #messageInput::placeholder { color: var(--text-secondary); }
+        #sendBtn {
+            background: var(--accent); border: none; color: var(--primary);
+            width: 44px; height: 44px; border-radius: var(--radius);
+            font-size: 1.1rem; cursor: pointer; transition: all 0.2s;
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        #sendBtn:hover { background: #d4b85a; transform: scale(1.05); }
+        #sendBtn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+        /* Sidebar */
+        .sidebar {
+            width: 300px;
+            flex-shrink: 0;
+            background: var(--surface);
+            overflow-y: auto;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .sidebar::-webkit-scrollbar { width: 4px; }
+        .sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+
+        .sidebar-card {
+            background: var(--dark-bg);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: var(--radius);
+            padding: 1rem;
+        }
+        .card-title {
+            font-size: 0.7rem; font-weight: 700; letter-spacing: 1px;
+            text-transform: uppercase; color: var(--accent); margin-bottom: 0.85rem;
+        }
+        .profile-row {
+            display: flex; justify-content: space-between;
+            margin-bottom: 0.45rem; font-size: 0.82rem;
+        }
+        .profile-label { color: var(--text-secondary); }
+        .profile-value { font-weight: 600; text-align: right; max-width: 60%; }
+
+        .event-item {
+            display: flex; align-items: center; gap: 0.6rem;
+            padding: 0.45rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.8rem;
+        }
+        .event-item:last-child { border-bottom: none; }
+        .event-checkbox { color: var(--text-secondary); font-size: 0.85rem; }
+        .event-item.selected .event-checkbox { color: var(--green); }
+
+        .itinerary-container {
+            font-size: 0.78rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .save-itinerary-btn {
+            width: 100%; margin-top: 0.75rem;
+            background: linear-gradient(135deg, var(--primary), #2a5298);
+            border: 1px solid var(--accent); color: white;
+            padding: 0.65rem; border-radius: var(--radius);
+            font-size: 0.82rem; font-weight: 600; cursor: pointer;
+            transition: all 0.2s;
+        }
+        .save-itinerary-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(0,0,0,0.3); }
+
+        /* Toast */
+        #toast {
+            position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%);
+            background: var(--surface); border: 1px solid rgba(255,255,255,0.1);
+            padding: 0.75rem 1.5rem; border-radius: 24px;
+            font-size: 0.85rem; font-weight: 500;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+            opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 1000;
+        }
+        #toast.show { opacity: 1; }
+        #toast.success { border-color: var(--green); color: var(--green); }
+        #toast.error { border-color: var(--error); color: var(--error); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar { display: none; }
+            .quiz-card { padding: 1.75rem 1.5rem; }
+            .budget-grid { grid-template-columns: 1fr; }
+            .input-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER (always visible) -->
+<header>
+    <div class="header-left">
+        <a class="logo" href="#">
+            <div class="logo-icon">⚾</div>
+            <div class="logo-text">
+                <h1>BLACK BASEBALL MEDIA</h1>
+                <p>Trip Planning Assistant</p>
+            </div>
+        </a>
+        <span class="event-badge" id="eventBadge">🏙️ HBCU Week Chicago 2026</span>
+    </div>
+    <div class="header-right">
+        <button class="header-btn" id="newChatBtn" style="display:none">+ New Plan</button>
+    </div>
+</header>
+
+<!-- ===== PAGE 1: QUESTIONNAIRE ===== -->
+<div class="page active" id="quizPage">
+    <div class="quiz-progress-bar">
+        <div class="quiz-steps" id="quizSteps"></div>
+        <span class="quiz-step-count" id="quizStepCount">Step 1 of 7</span>
+    </div>
+    <div class="quiz-body">
+        <div class="quiz-card" id="quizCard"></div>
+    </div>
+</div>
+
+<!-- ===== PAGE 2: LOADING ===== -->
+<div class="page" id="loadingPage">
+    <div class="loading-content">
+        <div class="loading-spinner"></div>
+        <h2>Building Your Perfect Trip ✨</h2>
+        <p>Our agents are analyzing your preferences and crafting a personalized HBCU Week experience.</p>
+        <div class="loading-dots" style="margin-top: 1rem;">
+            <span></span><span></span><span></span>
+        </div>
+        <div class="agent-pills" id="agentPills">
+            <span class="agent-pill" style="background:rgba(155,89,182,0.15);border:1px solid #9B59B6;color:#9B59B6" id="pill-events">🎯 Event Guide</span>
+            <span class="agent-pill" style="background:rgba(39,174,96,0.15);border:1px solid #27AE60;color:#27AE60" id="pill-logistics">✈️ Trip Planner</span>
+            <span class="agent-pill" style="background:rgba(231,76,60,0.15);border:1px solid #E74C3C;color:#E74C3C" id="pill-dining">🍽️ Concierge</span>
+            <span class="agent-pill" style="background:rgba(52,152,219,0.15);border:1px solid #3498DB;color:#3498DB" id="pill-itinerary">📋 Itinerary Builder</span>
+        </div>
+    </div>
+</div>
+
+<!-- ===== PAGE 3: CHAT ===== -->
+<div class="page" id="chatPage">
+    <div class="stage-bar" id="stageBar"></div>
+    <div class="chat-container">
+        <div class="chat-panel">
+            <div class="messages-area" id="messagesArea"></div>
+            <div class="quick-replies" id="quickReplies"></div>
+            <div class="input-area">
+                <div class="input-wrap">
+                    <textarea id="messageInput" placeholder="Ask a follow-up question…" rows="1"></textarea>
+                </div>
+                <button id="sendBtn" title="Send">➤</button>
+            </div>
+        </div>
+        <div class="sidebar" id="sidebar"></div>
+    </div>
+</div>
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<script>
+// ===== STATE =====
+const state = {
+    currentView: 'quiz',   // 'quiz' | 'loading' | 'chat'
+    quizStep: 0,
+    answers: {},
+    eventConfig: null,
+    sessionId: null,
+    stage: 'COMPLETE',
+    profile: {},
+    eventsSelected: [],
+    isTyping: false,
+};
+
+const TOTAL_STEPS = 7;
+
+// ===== QUIZ STEP DEFINITIONS =====
+function getSteps() {
+    return [
+        {
+            id: 'name',
+            label: 'Welcome',
+            title: "Let's plan your HBCU Week trip! 🎉",
+            sub: "A few quick questions and our AI agents will build you the perfect Chicago experience.",
+            render: () => `
+                <div class="input-group">
+                    <label>Your full name</label>
+                    <input class="quiz-input" id="q_name" type="text" placeholder="e.g. Marcus Williams" value="${state.answers.name || ''}">
+                </div>
+                <div class="input-group" style="margin-top:1rem">
+                    <label>Email (optional — for your itinerary)</label>
+                    <input class="quiz-input" id="q_email" type="email" placeholder="you@example.com" value="${state.answers.email || ''}">
+                </div>
+            `,
+            validate: () => !!document.getElementById('q_name')?.value?.trim(),
+            collect: () => {
+                state.answers.name = document.getElementById('q_name').value.trim();
+                state.answers.email = document.getElementById('q_email').value.trim();
+            }
+        },
+        {
+            id: 'hbcu',
+            label: 'HBCU',
+            title: "Your HBCU Connection",
+            sub: "We personalize your experience based on your HBCU journey.",
+            render: () => {
+                const options = ['HBCU Alum', 'Current HBCU Student', 'HBCU Family/Fan', 'No HBCU Connection'];
+                return `
+                    <div class="chip-grid">
+                        ${options.map(o => `<div class="chip ${state.answers.hbcu_affiliation === o ? 'selected' : ''}" onclick="selectChip(this, 'hbcu_affiliation', '${o}')">${o}</div>`).join('')}
+                    </div>
+                    <div class="input-group" style="margin-top:1.2rem" id="schoolGroup">
+                        <label>School name (if applicable)</label>
+                        <input class="quiz-input" id="q_school" type="text" placeholder="e.g. Howard University, Spelman College…" value="${state.answers.hbcu_school || ''}">
+                    </div>
+                `;
+            },
+            validate: () => !!state.answers.hbcu_affiliation,
+            collect: () => {
+                state.answers.hbcu_school = document.getElementById('q_school')?.value?.trim() || '';
+            }
+        },
+        {
+            id: 'travel',
+            label: 'Travel',
+            title: "When are you coming to Chicago?",
+            sub: "HBCU Week runs April 29 – May 3, 2026. Pick your dates.",
+            render: () => `
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>Arriving</label>
+                        <input class="quiz-input" id="q_arrival" type="date" min="2026-04-28" max="2026-05-05"
+                            value="${state.answers.arrival_date || '2026-04-29'}">
+                    </div>
+                    <div class="input-group">
+                        <label>Departing</label>
+                        <input class="quiz-input" id="q_departure" type="date" min="2026-04-28" max="2026-05-07"
+                            value="${state.answers.departure_date || '2026-05-03'}">
+                    </div>
+                </div>
+                <div class="input-group" style="margin-top:1.2rem">
+                    <label>Flying from (city)</label>
+                    <input class="quiz-input" id="q_origin" type="text" placeholder="e.g. Atlanta, New York, Houston…" value="${state.answers.origin_city || ''}">
+                </div>
+            `,
+            validate: () => {
+                const arr = document.getElementById('q_arrival')?.value;
+                const dep = document.getElementById('q_departure')?.value;
+                const org = document.getElementById('q_origin')?.value?.trim();
+                return arr && dep && org && arr <= dep;
+            },
+            collect: () => {
+                state.answers.arrival_date = document.getElementById('q_arrival').value;
+                state.answers.departure_date = document.getElementById('q_departure').value;
+                state.answers.origin_city = document.getElementById('q_origin').value.trim();
+            }
+        },
+        {
+            id: 'group',
+            label: 'Your Group',
+            title: "Who's coming with you?",
+            sub: "We'll tailor recommendations for your crew.",
+            render: () => {
+                const types = ['Solo', 'Couple', 'Family with Kids', 'Friend Group', 'Corporate/Alumni Group'];
+                const sizes = ['1', '2', '3–4', '5–10', '10+'];
+                return `
+                    <div style="margin-bottom:1.4rem">
+                        <div class="input-group" style="margin-bottom:0.5rem"><label>Group type</label></div>
+                        <div class="chip-grid">
+                            ${types.map(t => `<div class="chip ${state.answers.group_type === t ? 'selected' : ''}" onclick="selectChip(this, 'group_type', '${t}')">${t}</div>`).join('')}
+                        </div>
+                    </div>
+                    <div>
+                        <div class="input-group" style="margin-bottom:0.5rem"><label>Group size</label></div>
+                        <div class="chip-grid">
+                            ${sizes.map(s => `<div class="chip ${state.answers.group_size === s ? 'selected' : ''}" onclick="selectChip(this, 'group_size', '${s}')">${s}</div>`).join('')}
+                        </div>
+                    </div>
+                `;
+            },
+            validate: () => !!state.answers.group_type && !!state.answers.group_size,
+            collect: () => {}
+        },
+        {
+            id: 'budget',
+            label: 'Budget',
+            title: "What's your budget style?",
+            sub: "We'll match hotels, dining, and activities to your comfort level.",
+            render: () => {
+                const tiers = [
+                    { id: 'budget', tier: '💵 Budget', range: 'Under $150/night', desc: 'Smart choices, great value' },
+                    { id: 'moderate', tier: '💳 Moderate', range: '$150–$250/night', desc: 'Comfortable & well-located' },
+                    { id: 'premium', tier: '🏆 Premium', range: '$250–$400/night', desc: 'Upscale near the ballpark' },
+                    { id: 'luxury', tier: '✨ Luxury', range: '$400+/night', desc: 'Five-star Chicago experience' },
+                ];
+                return `
+                    <div class="budget-grid">
+                        ${tiers.map(t => `
+                            <div class="budget-card ${state.answers.budget_tier === t.id ? 'selected' : ''}"
+                                onclick="selectBudget(this, '${t.id}')">
+                                <div class="tier">${t.tier}</div>
+                                <div class="range">${t.range}</div>
+                                <div class="desc">${t.desc}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            },
+            validate: () => !!state.answers.budget_tier,
+            collect: () => {}
+        },
+        {
+            id: 'events',
+            label: 'Events',
+            title: "Which events excite you most?",
+            sub: "Select all that interest you — our agents will sequence them perfectly.",
+            render: () => {
+                if (!state.eventConfig) return '<p style="color:var(--text-secondary)">Loading events…</p>';
+                const evs = state.eventConfig.sub_events || [];
+                const selected = state.answers.events_attending || [];
+                return `
+                    <div class="event-check-list">
+                        ${evs.map(e => `
+                            <div class="event-check-item ${selected.includes(e.id) ? 'selected' : ''}"
+                                onclick="toggleEvent('${e.id}', this)">
+                                <div class="event-check-box">${selected.includes(e.id) ? '✓' : ''}</div>
+                                <div class="event-check-text">
+                                    <div class="name">${e.name}</div>
+                                    <div class="date">📅 ${e.date || 'TBD'}</div>
+                                    <div class="desc">${(e.description || '').slice(0, 90)}${(e.description || '').length > 90 ? '…' : ''}</div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            },
+            validate: () => (state.answers.events_attending || []).length > 0,
+            collect: () => {}
+        },
+        {
+            id: 'interests',
+            label: 'Interests',
+            title: "What are you most into?",
+            sub: "Pick your top interests so we know what to highlight.",
+            render: () => {
+                const opts = ['Baseball / Sports', 'Live Music', 'Fine Dining', 'Nightlife', 'Family Activities',
+                              'Black History & Culture', 'Networking', 'Shopping', 'Art & Galleries', 'Outdoor Activities'];
+                const selected = state.answers.interests || [];
+                const accom = ['Hotel (downtown)', 'Hotel (near Wrigley)', 'Airbnb', 'Staying with family/friends', 'Not sure yet'];
+                return `
+                    <div style="margin-bottom:1.4rem">
+                        <div class="input-group" style="margin-bottom:0.5rem"><label>Interests (select all that apply)</label></div>
+                        <div class="chip-grid">
+                            ${opts.map(o => `<div class="chip ${selected.includes(o) ? 'selected' : ''}" onclick="toggleInterest(this, '${o}')">${o}</div>`).join('')}
+                        </div>
+                    </div>
+                    <div>
+                        <div class="input-group" style="margin-bottom:0.5rem"><label>Accommodation preference</label></div>
+                        <div class="chip-grid">
+                            ${accom.map(a => `<div class="chip ${state.answers.accommodation_preference === a ? 'selected' : ''}" onclick="selectChip(this, 'accommodation_preference', '${a}')">${a}</div>`).join('')}
+                        </div>
+                    </div>
+                    <div class="input-group" style="margin-top:1.2rem">
+                        <label>Anything special we should know? (optional)</label>
+                        <input class="quiz-input" id="q_special" type="text" placeholder="Dietary needs, anniversary trip, mobility needs…" value="${state.answers.special_requests || ''}">
+                    </div>
+                `;
+            },
+            validate: () => (state.answers.interests || []).length > 0,
+            collect: () => {
+                state.answers.special_requests = document.getElementById('q_special')?.value?.trim() || '';
+            }
+        }
+    ];
+}
+
+// ===== CHIP HELPERS =====
+function selectChip(el, key, value) {
+    el.closest('.chip-grid').querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    state.answers[key] = value;
+}
+
+function selectBudget(el, value) {
+    document.querySelectorAll('.budget-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    state.answers.budget_tier = value;
+}
+
+function toggleEvent(id, el) {
+    if (!state.answers.events_attending) state.answers.events_attending = [];
+    const idx = state.answers.events_attending.indexOf(id);
+    if (idx === -1) {
+        state.answers.events_attending.push(id);
+        el.classList.add('selected');
+        el.querySelector('.event-check-box').textContent = '✓';
+    } else {
+        state.answers.events_attending.splice(idx, 1);
+        el.classList.remove('selected');
+        el.querySelector('.event-check-box').textContent = '';
+    }
+}
+
+function toggleInterest(el, value) {
+    if (!state.answers.interests) state.answers.interests = [];
+    const idx = state.answers.interests.indexOf(value);
+    if (idx === -1) {
+        state.answers.interests.push(value);
+        el.classList.add('selected');
+    } else {
+        state.answers.interests.splice(idx, 1);
+        el.classList.remove('selected');
+    }
+}
+
+// ===== RENDER QUIZ STEP =====
+function renderQuizStep() {
+    const steps = getSteps();
+    const step = steps[state.quizStep];
+    const isLast = state.quizStep === steps.length - 1;
+
+    // Progress dots
+    const dotsEl = document.getElementById('quizSteps');
+    dotsEl.innerHTML = steps.map((s, i) => `
+        ${i > 0 ? `<div class="quiz-step-line ${i <= state.quizStep ? 'done' : ''}"></div>` : ''}
+        <div class="quiz-step-dot ${i === state.quizStep ? 'active' : ''} ${i < state.quizStep ? 'done' : ''}">
+            ${i < state.quizStep ? '✓' : i + 1}
+        </div>
+    `).join('');
+    document.getElementById('quizStepCount').textContent = `Step ${state.quizStep + 1} of ${steps.length}`;
+
+    // Card content
+    const card = document.getElementById('quizCard');
+    card.innerHTML = `
+        <div class="step-label">Step ${state.quizStep + 1} — ${step.label}</div>
+        <h2>${step.title}</h2>
+        <p class="sub">${step.sub}</p>
+        ${step.render()}
+        <div class="quiz-nav">
+            ${state.quizStep > 0
+                ? `<button class="btn-back" onclick="quizBack()">← Back</button>`
+                : `<div></div>`
+            }
+            ${isLast
+                ? `<button class="btn-generate" id="btnGenerate" onclick="submitQuestionnaire()">
+                    🚀 Build My Trip Plan
+                   </button>`
+                : `<button class="btn-next" id="btnNext" onclick="quizNext()">
+                    Continue →
+                   </button>`
+            }
+        </div>
+    `;
+}
+
+function quizNext() {
+    const steps = getSteps();
+    steps[state.quizStep].collect();
+    if (!steps[state.quizStep].validate()) {
+        showToast('Please complete this step before continuing.', 'error');
+        return;
+    }
+    state.quizStep++;
+    renderQuizStep();
+    document.querySelector('.quiz-body').scrollTop = 0;
+}
+
+function quizBack() {
+    if (state.quizStep > 0) {
+        state.quizStep--;
+        renderQuizStep();
+        document.querySelector('.quiz-body').scrollTop = 0;
+    }
+}
+
+// ===== SUBMIT QUESTIONNAIRE =====
+async function submitQuestionnaire() {
+    const steps = getSteps();
+    steps[state.quizStep].collect();
+    if (!steps[state.quizStep].validate()) {
+        showToast('Please complete this step first.', 'error');
+        return;
+    }
+
+    showView('loading');
+    animateAgentPills();
+
+    try {
+        // Create session
+        const sessionRes = await fetch('/api/session', { method: 'POST' });
+        const sessionData = await sessionRes.json();
+        state.sessionId = sessionData.session_id;
+
+        // Call /api/plan with SSE
+        const planRes = await fetch('/api/plan', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                session_id: state.sessionId,
+                answers: state.answers
+            })
+        });
+
+        let fullResponse = '';
+
+        const reader = planRes.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = '';
+
+        while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            buffer += decoder.decode(value, { stream: true });
+            const lines = buffer.split('\n');
+            buffer = lines.pop();
+            for (const line of lines) {
+                if (!line.startsWith('data: ')) continue;
+                try {
+                    const evt = JSON.parse(line.slice(6));
+                    if (evt.type === 'token') fullResponse += evt.content;
+                    if (evt.type === 'profile_update') state.profile = evt.profile;
+                    if (evt.type === 'done') fullResponse = evt.full_response || fullResponse;
+                    if (evt.type === 'error') throw new Error(evt.error);
+                } catch(e) {}
+            }
+        }
+
+        // Switch to chat and show the recommendation
+        state.stage = 'COMPLETE';
+        showView('chat');
+        await loadEventConfig();
+        initChatUI();
+        addMessage('assistant', fullResponse, 'Itinerary Builder', '#3498DB');
+        setQuickReplies([
+            'Tell me more about the Baseball Classic',
+            'What hotels do you recommend?',
+            'Best restaurants near Wrigley Field',
+            'How do I get around Chicago?'
+        ]);
+
+    } catch(err) {
+        showToast('Error building your plan: ' + err.message, 'error');
+        showView('quiz');
+    }
+}
+
+function animateAgentPills() {
+    const pills = ['pill-events', 'pill-logistics', 'pill-dining', 'pill-itinerary'];
+    let i = 0;
+    function activate() {
+        pills.forEach(p => document.getElementById(p)?.classList.remove('active'));
+        if (i < pills.length) {
+            document.getElementById(pills[i])?.classList.add('active');
+            i++;
+            setTimeout(activate, 1200);
+        } else {
+            i = 0;
+            setTimeout(activate, 800);
+        }
+    }
+    activate();
+}
+
+// ===== VIEW MANAGEMENT =====
+function showView(view) {
+    state.currentView = view;
+    document.getElementById('quizPage').classList.toggle('active', view === 'quiz');
+    document.getElementById('loadingPage').classList.toggle('active', view === 'loading');
+    document.getElementById('chatPage').classList.toggle('active', view === 'chat');
+    document.getElementById('newChatBtn').style.display = view === 'chat' ? 'block' : 'none';
+}
+
+// ===== CHAT UI =====
+function initChatUI() {
+    updateSidebar();
+    updateStageBar();
+}
+
+function addMessage(role, content, agentName = null, agentColor = null) {
+    const area = document.getElementById('messagesArea');
+    const msgEl = document.createElement('div');
+    msgEl.className = `message ${role}`;
+
+    const avatarText = role === 'user' ? (state.profile?.name?.[0] || 'A') : '⚾';
+    const metaHtml = agentName
+        ? `<div class="msg-meta">
+               <span class="agent-badge" style="background:${agentColor}">${agentName}</span>
+           </div>`
+        : '';
+
+    msgEl.innerHTML = `
+        <div class="msg-avatar">${avatarText}</div>
+        <div class="msg-body">
+            ${metaHtml}
+            <div class="msg-content">${escapeHtml(content)}</div>
+        </div>
+    `;
+
+    area.appendChild(msgEl);
+    area.scrollTop = area.scrollHeight;
+    return msgEl;
+}
+
+function addTypingIndicator() {
+    const area = document.getElementById('messagesArea');
+    const el = document.createElement('div');
+    el.className = 'message assistant typing-indicator';
+    el.id = 'typingIndicator';
+    el.innerHTML = `
+        <div class="msg-avatar">⚾</div>
+        <div class="msg-body">
+            <div class="msg-content">
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+            </div>
+        </div>
+    `;
+    area.appendChild(el);
+    area.scrollTop = area.scrollHeight;
+}
+
+function removeTypingIndicator() {
+    document.getElementById('typingIndicator')?.remove();
+}
+
+function setQuickReplies(suggestions) {
+    const qr = document.getElementById('quickReplies');
+    qr.innerHTML = suggestions.map(s =>
+        `<span class="quick-chip" onclick="sendMessage('${s.replace(/'/g, "\\'")}')">${s}</span>`
+    ).join('');
+}
+
+async function sendMessage(text) {
+    if (!text?.trim() || state.isTyping) return;
+
+    const input = document.getElementById('messageInput');
+    input.value = '';
+    input.style.height = 'auto';
+
+    addMessage('user', text);
+    document.getElementById('quickReplies').innerHTML = '';
+    state.isTyping = true;
+    updateInputState();
+    addTypingIndicator();
+
+    try {
+        const res = await fetch('/api/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ session_id: state.sessionId, message: text })
+        });
+
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = '';
+        let responseText = '';
+        let agentName = 'Assistant';
+        let agentColor = '#3498DB';
+        let msgEl = null;
+
+        removeTypingIndicator();
+
+        while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            buffer += decoder.decode(value, { stream: true });
+            const lines = buffer.split('\n');
+            buffer = lines.pop();
+
+            for (const line of lines) {
+                if (!line.startsWith('data: ')) continue;
+                try {
+                    const evt = JSON.parse(line.slice(6));
+                    if (evt.type === 'token') {
+                        responseText += evt.content;
+                        if (!msgEl) {
+                            msgEl = addMessage('assistant', responseText, agentName, agentColor);
+                        } else {
+                            msgEl.querySelector('.msg-content').textContent = responseText;
+                            document.getElementById('messagesArea').scrollTop = document.getElementById('messagesArea').scrollHeight;
+                        }
+                    }
+                    if (evt.type === 'agent_change') {
+                        agentName = evt.agent;
+                        agentColor = evt.agent_color;
+                        if (msgEl) {
+                            const badge = msgEl.querySelector('.agent-badge');
+                            if (badge) { badge.textContent = agentName; badge.style.background = agentColor; }
+                        }
+                    }
+                    if (evt.type === 'profile_update') {
+                        state.profile = evt.profile;
+                        updateSidebar();
+                    }
+                    if (evt.type === 'stage_change') {
+                        state.stage = evt.stage;
+                        updateStageBar();
+                    }
+                    if (evt.type === 'error') throw new Error(evt.error);
+                } catch(e) {}
+            }
+        }
+
+        // Post-chat quick replies
+        setQuickReplies([
+            'What else should I do in Chicago?',
+            'Any tips for getting to Wrigley?',
+            'Save my itinerary',
+            'What should I pack?'
+        ]);
+
+    } catch(err) {
+        removeTypingIndicator();
+        addMessage('assistant', 'Sorry, I ran into an issue. Please try again.', 'System', '#E74C3C');
+        showToast(err.message, 'error');
+    } finally {
+        state.isTyping = false;
+        updateInputState();
+    }
+}
+
+// ===== SIDEBAR =====
+function updateSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    if (!sidebar) return;
+
+    const p = state.profile || {};
+    const rows = [
+        ['Name', p.name],
+        ['HBCU', p.hbcu_school || p.hbcu_affiliation],
+        ['From', p.origin_city],
+        ['Dates', p.arrival_date && p.departure_date ? `${p.arrival_date} → ${p.departure_date}` : null],
+        ['Group', p.group_type && p.group_size ? `${p.group_type} (${p.group_size})` : p.group_type],
+        ['Budget', p.budget_tier],
+        ['Hotel', p.accommodation_preference],
+    ].filter(([, v]) => v);
+
+    const profileCard = `
+        <div class="sidebar-card">
+            <div class="card-title">Your Profile</div>
+            ${rows.map(([l, v]) => `
+                <div class="profile-row">
+                    <span class="profile-label">${l}</span>
+                    <span class="profile-value">${v}</span>
+                </div>
+            `).join('')}
+        </div>
+    `;
+
+    const eventsCard = state.eventConfig ? `
+        <div class="sidebar-card">
+            <div class="card-title">Events</div>
+            <div class="events-list">
+                ${state.eventConfig.sub_events.map(ev => {
+                    const sel = (state.eventsSelected || []).includes(ev.id) ||
+                                (state.answers.events_attending || []).includes(ev.id);
+                    return `<div class="event-item ${sel ? 'selected' : ''}">
+                        <span class="event-checkbox">${sel ? '✓' : '○'}</span>
+                        <span>${ev.name}</span>
+                    </div>`;
+                }).join('')}
+            </div>
+        </div>
+    ` : '';
+
+    sidebar.innerHTML = profileCard + eventsCard;
+}
+
+function updateStageBar() {
+    const bar = document.getElementById('stageBar');
+    const stages = ['INTAKE','EVENT_SELECTION','LOGISTICS','DINING_ACTIVITIES','ITINERARY','COMPLETE'];
+    const labels = ['Intro','Events','Travel','Dining','Itinerary','Done'];
+    const cur = stages.indexOf(state.stage);
+    bar.innerHTML = stages.map((s, i) => `
+        ${i > 0 ? '<span style="color:var(--text-secondary);margin:0 0.4rem">→</span>' : ''}
+        <div class="stage-dot ${i === cur ? 'active' : ''} ${i < cur ? 'completed' : ''}"></div>
+        <span class="stage-label ${i === cur ? 'active' : ''}">${labels[i]}</span>
+    `).join('');
+}
+
+// ===== INPUT STATE =====
+function updateInputState() {
+    const input = document.getElementById('messageInput');
+    const btn = document.getElementById('sendBtn');
+    if (!input || !btn) return;
+    input.disabled = state.isTyping;
+    btn.disabled = state.isTyping || !input.value.trim();
+}
+
+// ===== EVENT CONFIG =====
+async function loadEventConfig() {
+    try {
+        const res = await fetch('/api/config');
+        state.eventConfig = await res.json();
+        const badge = document.getElementById('eventBadge');
+        if (badge && state.eventConfig.event_name) {
+            badge.textContent = `🏙️ ${state.eventConfig.event_name}`;
+        }
+    } catch(e) {}
+}
+
+// ===== SAVE ITINERARY =====
+function saveItinerary() {
+    const msgs = document.querySelectorAll('.message.assistant .msg-content');
+    let longest = '';
+    msgs.forEach(m => { if (m.textContent.length > longest.length) longest = m.textContent; });
+    if (!longest) { showToast('No itinerary to save yet.', 'error'); return; }
+    const el = document.createElement('a');
+    el.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(longest);
+    el.download = `hbcu_week_itinerary_${state.answers.name?.replace(/\s+/g,'_') || 'traveler'}.txt`;
+    el.click();
+    showToast('Itinerary downloaded!', 'success');
+}
+
+// ===== TOAST =====
+function showToast(msg, type = '') {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'show ' + type;
+    setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ===== ESCAPE HTML =====
+function escapeHtml(text) {
+    const d = document.createElement('div');
+    d.textContent = text;
+    return d.innerHTML;
+}
+
+// ===== EVENT LISTENERS =====
+document.getElementById('messageInput').addEventListener('input', function() {
+    this.style.height = 'auto';
+    this.style.height = Math.min(this.scrollHeight, 150) + 'px';
+    updateInputState();
+});
+
+document.getElementById('messageInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage(this.value.trim());
+    }
+});
+
+document.getElementById('sendBtn').addEventListener('click', () => {
+    sendMessage(document.getElementById('messageInput').value.trim());
+});
+
+document.getElementById('newChatBtn').addEventListener('click', () => {
+    if (confirm('Start a new trip plan? Your current plan will be cleared.')) location.reload();
+});
+
+// ===== INIT =====
+async function init() {
+    await loadEventConfig();
+    renderQuizStep();
+}
+
+window.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>

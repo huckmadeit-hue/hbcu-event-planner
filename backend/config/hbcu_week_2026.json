@@ -1,0 +1,267 @@
+{
+  "event": {
+    "name": "Chicago HBCU Baseball Week 2026",
+    "short_name": "HBCU Week",
+    "organization": "Black Baseball Media",
+    "tagline": "Where Baseball Meets Culture",
+    "city": "Chicago",
+    "state": "IL",
+    "primary_venue": "Wrigley Field",
+    "dates": {
+      "start": "2026-04-27",
+      "end": "2026-05-02",
+      "display": "April 27 – May 2, 2026"
+    },
+    "website": "blackbaseballmedia.com",
+    "contact_email": "info@blackbaseballmedia.com",
+    "hashtag": "#HBCUWeekChicago",
+    "social": {
+      "instagram": "@blackbaseballmedia",
+      "twitter": "@blackbaseballmedia"
+    }
+  },
+  "sub_events": [
+    {
+      "id": "baseball_classic",
+      "name": "HBCU Baseball Classic at Wrigley Field",
+      "date": "2026-05-02",
+      "time": "TBD",
+      "venue": "Wrigley Field, 1060 W Addison St, Chicago, IL",
+      "description": "Inaugural HBCU Baseball Classic featuring two powerhouse HBCU programs. A historic moment at one of America's most iconic ballparks.",
+      "teams": [
+        "Prairie View A&M Panthers",
+        "Alabama A&M Bulldogs"
+      ],
+      "ticket_required": true,
+      "price_range": "TBD",
+      "tags": [
+        "baseball",
+        "flagship",
+        "tickets-required"
+      ]
+    },
+    {
+      "id": "youth_showcase",
+      "name": "Youth Baseball Showcase",
+      "date": "2026-04-29",
+      "time": "TBD",
+      "venue": "TBD – Chicago area",
+      "description": "Youth player development showcase sponsored by Cubs Charities. Watch the next generation of Black baseball talent.",
+      "ticket_required": false,
+      "price_range": "Free",
+      "tags": [
+        "youth",
+        "community",
+        "free"
+      ]
+    },
+    {
+      "id": "softball_alum",
+      "name": "HBCU Softball Alumni Game",
+      "date": "2026-04-30",
+      "time": "TBD",
+      "venue": "TBD – Chicago area",
+      "description": "HBCU softball alumni take the field in a celebratory alumni game. Great energy, great competition.",
+      "ticket_required": false,
+      "price_range": "TBD",
+      "tags": [
+        "softball",
+        "alumni",
+        "community"
+      ]
+    },
+    {
+      "id": "financial_summit",
+      "name": "HBCU Financial Summit",
+      "date": "2026-04-28",
+      "time": "TBD",
+      "venue": "TBD – Chicago area",
+      "description": "A business and financial literacy summit for the HBCU community. Sponsored by Chase Bank. Topics include wealth building, entrepreneurship, and career development.",
+      "ticket_required": false,
+      "price_range": "Free",
+      "tags": [
+        "business",
+        "education",
+        "networking",
+        "free"
+      ]
+    },
+    {
+      "id": "fan_fest",
+      "name": "Gallagher Way Fan Fest (Pregame)",
+      "date": "2026-05-02",
+      "time": "2 hours before first pitch",
+      "venue": "Gallagher Way, adjacent to Wrigley Field",
+      "description": "Pregame fan experience with HBCU drumline performance, live music, college fair, sponsor booths, food, and community activations.",
+      "ticket_required": false,
+      "price_range": "Free with game ticket",
+      "tags": [
+        "culture",
+        "music",
+        "pregame",
+        "free-with-ticket"
+      ]
+    },
+    {
+      "id": "vip_reception",
+      "name": "VIP Alumni Reception",
+      "date": "2026-05-01",
+      "time": "TBD – Evening",
+      "venue": "Cubs hospitality spaces – Wrigley Field",
+      "description": "Exclusive VIP networking reception for HBCU alumni, sponsors, and community leaders. Premium experience inside Wrigley Field.",
+      "ticket_required": true,
+      "price_range": "VIP ticket required",
+      "tags": [
+        "vip",
+        "networking",
+        "alumni",
+        "evening"
+      ]
+    }
+  ],
+  "recommended_hotels": [
+    {
+      "name": "Hyatt (Official Hotel Partner)",
+      "distance_to_venue": "Varies by location",
+      "notes": "Official hotel partner for HBCU Week. Check blackbaseballmedia.com for group rates.",
+      "tier": "official"
+    },
+    {
+      "name": "Marriott Chicago at Medical District/UIC",
+      "distance_to_venue": "~3 miles from Wrigley",
+      "price_range": "$150–$250/night",
+      "tier": "mid-range"
+    },
+    {
+      "name": "Kimpton Hotel Palomar Chicago",
+      "distance_to_venue": "~4 miles from Wrigley",
+      "price_range": "$200–$350/night",
+      "tier": "upscale"
+    },
+    {
+      "name": "Wrigleyville Apartments (Airbnb area)",
+      "distance_to_venue": "Walking distance",
+      "price_range": "$100–$200/night",
+      "tier": "budget"
+    }
+  ],
+  "chicago_neighborhoods": [
+    {
+      "name": "Wrigleyville/Lakeview",
+      "vibe": "Sports bars, lively, walkable to Wrigley",
+      "distance_to_venue": "Walking"
+    },
+    {
+      "name": "Lincoln Park",
+      "vibe": "Upscale, restaurants, lakefront access",
+      "distance_to_venue": "10 min drive"
+    },
+    {
+      "name": "The Loop/Downtown",
+      "vibe": "Central, business district, architecture tours",
+      "distance_to_venue": "20 min transit"
+    },
+    {
+      "name": "Bronzeville",
+      "vibe": "Historic Black Chicago, culture, jazz history",
+      "distance_to_venue": "30 min drive"
+    },
+    {
+      "name": "Hyde Park",
+      "vibe": "Obama's neighborhood, University of Chicago, museums",
+      "distance_to_venue": "30 min drive"
+    }
+  ],
+  "recommended_restaurants": [
+    {
+      "name": "Lexington Betty Smokehouse",
+      "neighborhood": "Near West Side",
+      "cuisine": "BBQ",
+      "notes": "Black-owned, amazing BBQ, a must-try",
+      "price": "$$"
+    },
+    {
+      "name": "Brown Sugar Bakery",
+      "neighborhood": "South Side",
+      "cuisine": "Soul food / Bakery",
+      "notes": "Legendary Black-owned bakery",
+      "price": "$"
+    },
+    {
+      "name": "Virtue Restaurant",
+      "neighborhood": "Hyde Park",
+      "cuisine": "Southern",
+      "notes": "James Beard-nominated Black chef, elevated Southern cuisine",
+      "price": "$$$"
+    },
+    {
+      "name": "Soul & Smoke",
+      "neighborhood": "Multiple locations",
+      "cuisine": "BBQ",
+      "notes": "Black-owned, excellent smoked meats",
+      "price": "$$"
+    },
+    {
+      "name": "Lil Joes",
+      "neighborhood": "Wrigleyville",
+      "cuisine": "American",
+      "notes": "Classic Wrigleyville sports bar close to venue",
+      "price": "$$"
+    },
+    {
+      "name": "Ann Sather",
+      "neighborhood": "Lakeview",
+      "cuisine": "Breakfast/Brunch",
+      "notes": "Chicago institution, perfect pregame brunch",
+      "price": "$"
+    }
+  ],
+  "transportation": {
+    "from_airport": {
+      "ohare": "Blue Line train (~45 min to downtown, $2.50) or taxi/Uber (~$40–$60)",
+      "midway": "Orange Line train (~30 min to downtown, $2.50) or taxi/Uber (~$30–$45)"
+    },
+    "local": {
+      "transit": "CTA Red Line to Addison stop – right at Wrigley Field ($2.50/ride)",
+      "rideshare": "Uber/Lyft widely available, $10–$20 for most trips",
+      "parking": "Limited near Wrigley – arrive early or use public transit"
+    },
+    "tips": [
+      "Buy a Ventra card for unlimited CTA rides",
+      "Red Line runs 24/7",
+      "Game days are busy – plan extra time"
+    ]
+  },
+  "budget_guide": {
+    "budget": {
+      "label": "Budget-Friendly",
+      "daily_range": "$100–$150/day",
+      "tips": [
+        "Stay in Wrigleyville Airbnb",
+        "Use CTA for all transportation",
+        "Attend free events (Financial Summit, Youth Showcase)",
+        "Eat at Brown Sugar Bakery and soul food spots"
+      ]
+    },
+    "moderate": {
+      "label": "Moderate",
+      "daily_range": "$150–$300/day",
+      "tips": [
+        "Mid-range hotel near Wrigley",
+        "Mix of transit and rideshare",
+        "Game ticket + 2 other events",
+        "Mix of budget and mid-range dining"
+      ]
+    },
+    "premium": {
+      "label": "Premium",
+      "daily_range": "$300+/day",
+      "tips": [
+        "Official Hyatt hotel partner",
+        "VIP reception ticket",
+        "Upscale dining at Virtue and similar spots",
+        "Private transportation"
+      ]
+    }
+  }
+}
